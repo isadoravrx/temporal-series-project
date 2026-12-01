@@ -89,6 +89,13 @@ def exec_filter(ts_univariate, filter_params):
     else:
         raise Exception(f'filter {type_filter} not implemented')
 
+def split_size(size, n):
+    """Tamanho de um conjunto: inteiro = nº absoluto de pontos; float = fração de n."""
+    if isinstance(size, (int, np.integer)) and not isinstance(size, bool):
+        return int(size)
+    return int(size * n)
+
+
 def open_format_train_val_test(base_name, exec_config):
     horizon = exec_config['horizon']
     normalize = exec_config['normalize']
@@ -107,9 +114,9 @@ def open_format_train_val_test(base_name, exec_config):
         m = config.BASE_INFORMATION[base_name]['m']
 
     ts_univariate = df['y'].values
-    test_size = int(exec_config['test_size']* ts_univariate.shape[0])
+    test_size = split_size(exec_config['test_size'], ts_univariate.shape[0])
 
-    val_size = int(exec_config['val_size'] * ts_univariate.shape[0])
+    val_size = split_size(exec_config['val_size'], ts_univariate.shape[0])
     
     lag_actual = lag_size
 

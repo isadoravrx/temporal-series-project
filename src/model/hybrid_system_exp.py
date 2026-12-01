@@ -126,6 +126,13 @@ class Additive:
         lag_size = base_info.lag_size_formated
         normalize = self.normalize
 
+        if self.experiment_params.get('align_residual_split', False):
+            # A série de resíduos é mais curta que a original (perde `lag_size` pontos).
+            # Com frações, o split dos resíduos sairia menor que o da série e o treino do
+            # modelo de resíduos (e o MinMaxScaler) invadiria validação/teste. Passando os
+            # tamanhos absolutos da série original, os dois splits coincidem.
+            exec_config = dict(exec_config, test_size=test_size, val_size=val_size)
+
         residual_result = generics.fit_predict_model(
             self.model,
             pd.Series(error_series),

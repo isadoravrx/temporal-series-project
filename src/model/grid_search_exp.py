@@ -65,12 +65,13 @@ class GridSearch:
             for params in tqdm(list_params):
                 exec_list_metrics = []
 
-                for _ in range(0, model_exec): 
+                for exec_i in range(0, model_exec):
                     if is_not_sklearn(self.model):
                         experiment_params['model_actual_config'] = params
                         model_actual = self.model
                     else:
                         model_actual = clone(self.model).set_params(** params)
+                        model_actual = self._seed(model_actual, exec_i)
 
                     model_exp = self.model_class_exp( 
                         model_actual,
@@ -112,13 +113,14 @@ class GridSearch:
 
         predict_results = []
         print(best_params)
-        for _ in range(0, self.model_exec): 
-            
+        for exec_i in range(0, self.model_exec):
+
             if is_not_sklearn(self.model):
                 experiment_params['model_actual_config'] = best_params
                 model_actual = self.model
             else:
                 model_actual = clone(self.model).set_params(** best_params)
+                model_actual = self._seed(model_actual, exec_i)
 
             model_exp_test = self.model_class_exp( 
                 model_actual,
@@ -131,9 +133,21 @@ class GridSearch:
             )
             model_exp_test.fit_predict()
             
-            predict_results.append({'experiment': model_exp_test, 'val_metric': best_exec_val})
+            predict_results.append({'experiment': model_exp_test, 'val_metric': best_exec_val, 'params': best_params})
 
         generics.save_result(self.fold, self.title, predict_results)
+
+    def _seed(self, model_actual, exec_i):
+        """Com experiment_params['seed_per_exec'], a execução i usa random_state=i.
+
+        Todas as combinações do grid passam a compartilhar as mesmas 30 sementes
+        (números aleatórios comuns). Continuam sendo 30 execuções aleatórias, mas
+        a comparação entre combinações fica com menos ruído e modelos determinísticos
+        (ex.: TimesFM zero-shot) podem reaproveitar previsões já calculadas.
+        """
+        if self.experiment_params.get('seed_per_exec', False) and 'random_state' in model_actual.get_params():
+            model_actual.set_params(random_state=exec_i)
+        return model_actual
 
 
 
