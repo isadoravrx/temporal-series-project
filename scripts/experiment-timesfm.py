@@ -29,14 +29,14 @@ import warnings
 warnings.filterwarnings("ignore", category=UserWarning, module='sklearn')
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src'))
 
-import src.tsdl_config
-from src.model import grid_search_exp, hybrid_system_exp
-from src.model.timesfm_regressor import (
+import tsdl_config
+from model import grid_search_exp, hybrid_system_exp
+from model.timesfm_regressor import (
     TimesFMBaggingRegressor, TimesFMRegressor, cache_stats, clear_forecast_cache,
 )
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--series', nargs='*', default=list(src.tsdl_config.TSDL), help='séries (padrão: as 12)')
+ap.add_argument('--series', nargs='*', default=list(tsdl_config.TSDL), help='séries (padrão: as 12)')
 ap.add_argument('--exec', type=int, default=30, help='execuções por combinação (artigo: 30)')
 ap.add_argument('--force', action='store_true', help='refaz séries que já têm resultado salvo')
 ap.add_argument('--smoke', action='store_true', help='grid mínimo e 2 execuções, salvo como erftimesfmsmoke')
@@ -74,11 +74,11 @@ if args.smoke:  # salva com outro nome para não ser confundido com o resultado 
         estimator=model_parameters['estimator'][:2], n_estimators=[10], max_features=[0.6, 0.8],
     )
 
-src.tsdl_config.apply()
+tsdl_config.apply()
 
 for name in args.series:
-    base_name = f'{src.tsdl_config.PREFIX}{name}.txt'
-    src.tsdl_config.use_base(base_name)
+    base_name = f'{tsdl_config.PREFIX}{name}.txt'
+    tsdl_config.use_base(base_name)
     clear_forecast_cache()
     t0 = time.time()
     grid_search_exp.grid_seach_multiple_bases(
