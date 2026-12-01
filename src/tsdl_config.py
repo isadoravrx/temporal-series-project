@@ -14,19 +14,21 @@ DATA_PATH = config.ROOT_PATH + '/data/timesfm/'
 
 # nome -> (freq, total, validação, teste, lags)   [Tabela 2 do artigo]
 # Obs.: Ozon é a única série fora do 60/20/20 (96/48/36); mantido como no artigo.
+# Ordem: da série mais curta para a mais longa, para os scripts (que rodam nesta ordem
+# quando --series não é passado) entregarem resultados das séries rápidas primeiro.
 TSDL = {
-    'airlines':    ('MS', 144,  29,  29, 16),
-    'river':       ('MS', 744, 149, 149, 16),
-    'ibm':         ('D',  369,  74,  74, 20),
-    'lake':        ('MS', 600, 120, 120, 19),
     'lynx':        ('YE', 114,  23,  23, 20),
-    'milk':        ('MS', 156,  31,  31, 17),
-    'ozon':        ('MS', 180,  48,  36, 17),
     'paper':       ('MS', 120,  24,  24, 20),
     'pollution':   ('MS', 130,  26,  26, 12),
-    'star':        ('D',  600, 120, 120, 20),
-    'sunspot':     ('YE', 288,  58,  58, 18),
+    'airlines':    ('MS', 144,  29,  29, 16),
+    'milk':        ('MS', 156,  31,  31, 17),
+    'ozon':        ('MS', 180,  48,  36, 17),
     'temperature': ('MS', 240,  48,  48, 20),
+    'sunspot':     ('YE', 288,  58,  58, 18),
+    'ibm':         ('D',  369,  74,  74, 20),
+    'lake':        ('MS', 600, 120, 120, 19),
+    'star':        ('D',  600, 120, 120, 20),
+    'river':       ('MS', 744, 149, 149, 16),
 }
 
 BASE_NAMES = [f'{PREFIX}{n}.txt' for n in TSDL]
