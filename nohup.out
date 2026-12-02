@@ -1,0 +1,6 @@
+nohup: ignoring input
+tsdl_lynx.txt
+  0%|          | 0/8 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+ 12%|█▎        | 1/8 [01:33<10:55, 93.66s/it] 25%|██▌       | 2/8 [01:38<04:08, 41.36s/it] 38%|███▊      | 3/8 [01:43<02:03, 24.64s/it] 50%|█████     | 4/8 [01:46<01:05, 16.32s/it] 88%|████████▊ | 7/8 [01:46<00:06,  6.08s/it]100%|██████████| 8/8 [01:46<00:00, 13.36s/it]
+{'agg_type': 'mean', 'estimator': TimesFMRegressor(n_recent=8), 'max_features': 0.6, 'n_estimators': 10}
+lynx: 107s  cache={'hits': 309, 'misses': 225, 'series': 5550, 'entries': 225}

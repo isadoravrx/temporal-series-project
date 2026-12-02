@@ -175,6 +175,7 @@ cython_debug/
 .pypirc
 
 *.pkl
-
+# exceção: resultados do experimento ERF + TimesFM (ARIMA e ensemble) vão para o git
+!data/result/erf_timesfm/*.pkl
 #neural forecast
 lightning_logs/
